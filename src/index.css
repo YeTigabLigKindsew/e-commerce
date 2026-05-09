@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-brand: #ea580c; /* Orange 600 */
+  --color-page-bg: var(--page-bg);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-main: var(--border-main);
+  --color-stone-100: var(--stone-100);
+  --color-stone-200: var(--stone-200);
+  --color-cart-accent: var(--cart-accent);
+  
+  --shadow-neo: 4px 4px 0px var(--border-main);
+}
+
+:root {
+  --page-bg: #fafaf9; /* Stone 50 */
+  --text-main: #171717; /* Neutral 900 */
+  --text-muted: #737373; /* Neutral 500 */
+  --border-main: #0a0a0a; /* Neutral 950 */
+  --stone-100: #f5f5f4;
+  --stone-200: #e7e7e4;
+  --cart-accent: #db2777; /* Pink 600 */
+  --brand-glow: transparent;
+}
+
+.dark {
+  --page-bg: #0a0a0a;
+  --text-main: #fafaf9;
+  --text-muted: #a3a3a3; /* Neutral 400 */
+  --border-main: #404040;
+  --stone-100: #171717;
+  --stone-200: #262626;
+  --cart-accent: #9333ea; /* Purple 600 */
+  --brand-glow: 0 0 20px rgba(234, 88, 12, 0.3);
+}
+
+@layer base {
+  body {
+    @apply bg-page-bg text-text-main font-sans antialiased selection:bg-orange-200 transition-colors duration-500 overflow-x-hidden;
+    background-image: 
+      conic-gradient(from 0deg at 50% 50%, rgba(147, 51, 234, 0.03) 0deg, rgba(234, 88, 12, 0) 90deg, rgba(147, 51, 234, 0.03) 180deg, rgba(234, 88, 12, 0) 270deg, rgba(147, 51, 234, 0.03) 360deg),
+      radial-gradient(at 0% 0%, rgba(234, 88, 12, 0.07) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(219, 39, 119, 0.05) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(234, 88, 12, 0.07) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(147, 51, 234, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-black uppercase tracking-tighter leading-none;
+    text-shadow: var(--brand-glow);
+  }
+
+  input, button {
+    @apply focus:outline-none;
+  }
+
+  header, aside {
+    @apply bg-page-bg;
+  }
+  
+  .bg-white {
+    background-color: var(--page-bg);
+  }
+}
+
+@layer utilities {
+  .shadow-neo {
+    box-shadow: 4px 4px 0px var(--border-main);
+  }
+  .shadow-neo-hover {
+    box-shadow: 0px 0px 0px var(--border-main);
+  }
+}
